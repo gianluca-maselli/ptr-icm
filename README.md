@@ -38,6 +38,18 @@ Each goal-conditioned policy is evaluated according to its competence:
 
 A policy is retained when its competence exceeds a predefined threshold. This ensures that only reliably achievable sub-goals become part of the agent's behavioural library.
 
+## Installation
+Clone the repository:
+
+```
+git clone https://github.com/gianluca-maselli/ptr-icm.git
+cd ptr-icm
+```
+Install the required dependencies:
+
+```
+pip install -r requirements.txt
+```
 ## Usage
 To reproduce the experiments, first configure the environment and the corresponding experimental parameters. \
 Run the training procedure using:\

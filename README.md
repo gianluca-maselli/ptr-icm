@@ -1,1 +1,28 @@
 # Tackling Sparse Rewards through Intrinsically Motivated Sub-goal Discovery and Continual Skill Acquisition
+This repository contains the implementation of the approach presented in our IEEE paper: 
+[Tackling Sparse Rewards through Intrinsically Motivated Sub-goal Discovery and Continual Skill Acquisition](https://ieeexplore.ieee.org/document/11817079).
+
+## Overview 
+Sparse-reward environments represent a major challenge for Deep Reinforcement Learning (DRL), as agents must discover rewarding states without receiving intermediate feedback.
+This work introduces a framework that tackles sparse-reward learning through intrinsically motivated exploration, autonomous sub-goal discovery, and continual skill acquisition.
+Instead of relying exclusively on intrinsic motivation as an exploration bonus, our approach uses intrinsic signals to autonomously segment the agent's experience into intermediate goals. Each discovered sub-goal defines a local sparse-reward task, for which a goal-conditioned policy is learned and stored as a reusable behavioural module.By progressively composing these learned policies, the agent builds its own curriculum and extends its reach towards increasingly distant states, eventually solving the original task. The proposed architecture consists of two main components:
+- **Intrinsic Curiosity Module (ICM)**: Drives exploration through intrinsic rewards based on the prediction error of a forward dynamics model.
+- **Path Repeater (PTR)**: Learns goal-conditioned policies to reach autonomously discovered sub-goals and stores successful policies for subsequent reuse.
+
+## Architecture
+The learning process alternates between two phases:
+1. **Intrinsically Motivated Exploration**: The ICM module explores the environment and collects trajectories. Candidate sub-goals are extracted from the visited states.
+2. **Goal-Directed Skill Acquisition**: The PTR module selects a candidate sub-goal and learns a policy to reach it using a sparse reward signal.
+
+A competence-based evaluation determines whether a learned policy is sufficiently reliable. Successful policies are stored in a behavioural library and reused to reach previously discovered states. Once a sub-goal has been mastered, exploration resumes from the state reached by the corresponding policy, allowing the agent to discover progressively more distant sub-goals.This process creates a sequence of reusable behavioural modules that can be composed into a longer-horizon policy.
+ 
+## Methodology
+The implementation combines the following techniques:
+- Intrinsic Curiosity Module (ICM) for exploration.
+- Double Deep Q-Network (Double DQN) for learning the exploratory policy.
+- Noisy DQN for goal-conditioned policy learning.
+- Prioritized Experience Replay for efficient policy optimization.
+- Competence-based sub-goal validation.
+- Continual skill acquisition through policy reuse and composition.
+
+The visual input consists of the four most recent frames stacked together and processed by convolutional neural networks.

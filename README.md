@@ -5,7 +5,8 @@ This repository contains the implementation of the approach presented in our IEE
 ## Overview 
 Sparse-reward environments represent a major challenge for Deep Reinforcement Learning (DRL), as agents must discover rewarding states without receiving intermediate feedback.
 This work introduces a framework that tackles sparse-reward learning through intrinsically motivated exploration, autonomous sub-goal discovery, and continual skill acquisition.
-Instead of relying exclusively on intrinsic motivation as an exploration bonus, our approach uses intrinsic signals to autonomously segment the agent's experience into intermediate goals. Each discovered sub-goal defines a local sparse-reward task, for which a goal-conditioned policy is learned and stored as a reusable behavioural module.By progressively composing these learned policies, the agent builds its own curriculum and extends its reach towards increasingly distant states, eventually solving the original task. The proposed architecture consists of two main components:
+Instead of relying exclusively on intrinsic motivation as an exploration bonus, our approach uses intrinsic signals to autonomously segment the agent's experience into intermediate goals. Each discovered sub-goal defines a local sparse-reward task, for which a goal-conditioned policy is learned and stored as a reusable behavioural module.By progressively composing these learned policies, the agent builds its own curriculum and extends its reach towards increasingly distant states, eventually solving the original task.\
+The proposed architecture consists of two main components:
 - **Intrinsic Curiosity Module (ICM)**: Drives exploration through intrinsic rewards based on the prediction error of a forward dynamics model.
 - **Path Repeater (PTR)**: Learns goal-conditioned policies to reach autonomously discovered sub-goals and stores successful policies for subsequent reuse.
 
@@ -26,3 +27,13 @@ The implementation combines the following techniques:
 - Continual skill acquisition through policy reuse and composition.
 
 The visual input consists of the four most recent frames stacked together and processed by convolutional neural networks.
+
+## Sub-goal Selection
+During each exploration phase, multiple exploratory episodes are performed to generate a set of candidate sub-goals. In the Super Mario Bros environment, sub-goals are identified through the horizontal position reached by the agent. The selected sub-goal corresponds to the maximum horizontal position within one standard deviation of the mean of the candidate positions. This strategy avoids selecting goals that are either too easy or too difficult to achieve.
+
+## Competence-Based Policy Validation
+Each goal-conditioned policy is evaluated according to its competence:
+
+**C(π_gᵢ) = (1/N) × Σⱼ₌₁ᴺ I[episodeⱼ reaches gᵢ]**
+
+A policy is retained when its competence exceeds a predefined threshold. This ensures that only reliably achievable sub-goals become part of the agent's behavioural library.

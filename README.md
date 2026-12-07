@@ -37,3 +37,11 @@ Each goal-conditioned policy is evaluated according to its competence:
 **C(π_gᵢ) = (1/N) × Σⱼ₌₁ᴺ I[episodeⱼ reaches gᵢ]**
 
 A policy is retained when its competence exceeds a predefined threshold. This ensures that only reliably achievable sub-goals become part of the agent's behavioural library.
+
+## Usage
+To reproduce the experiments, first configure the environment and the corresponding experimental parameters. \
+Run the training procedure using:\
+```python train.py``` 
+for the whole pipeline execution.\
+```python train_icm_only.py```
+for the ICM module training only.

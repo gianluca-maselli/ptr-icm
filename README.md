@@ -45,3 +45,19 @@ Run the training procedure using:\
 for the whole pipeline execution.\
 ```python train_icm_only.py```
 for the ICM module training only.
+
+## Paper
+If you use this work in your research, please cite our paper:
+```
+@INPROCEEDINGS{11817079,
+  author={Maselli, Gianluca and Santucci, Vieri Giuliano},
+  booktitle={2026 IEEE International Conference on Development and Learning (ICDL)}, 
+  title={Tackling Sparse Rewards Through Intrinsically Motivated Sub-Goal Discovery and Continual Skill Acquisition}, 
+  year={2026},
+  volume={},
+  number={},
+  pages={1-7},
+  keywords={Learning (artificial intelligence);Printing;Modeling;Radio access networks;Regional area networks;Equations;Training;Modules (abstract algebra);Trajectory;Conferences},
+  doi={10.1109/ICDL67399.2026.11817079}}
+```
+
